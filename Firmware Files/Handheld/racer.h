@@ -1,11 +1,7 @@
 #pragma once
 #include "gamebase.h"
 
-//  racer.h  -  BOAT RACE
-//  You are a boat sailing up the sea. Spiky sea mines drift down
-//  the screen - steer around them!
-//     LEFT / RIGHT  steer      UP  speed up      DOWN  slow down
-//  Score = distance sailed, plus a bonus for every mine you pass.
+//a bot racing top down game
 
 static const NoteStep SFX_RACE_START[] = { {Hz::C5, 60}, {Hz::E5, 60}, {Hz::G5, 110} };
 static const NoteStep SFX_RACE_BOOM[]  = { {220, 35}, {120, 35}, {320, 30}, {90, 45}, {180, 40}, {70, 70}, {50, 120} };
