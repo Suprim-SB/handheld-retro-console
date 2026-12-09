@@ -2,9 +2,7 @@
 #include "gamebase.h"
 
 
-//  snake.h  -  SNEK
-//  D-pad steers. Hitting the wall or yourself ends the run.
-//  Score = how many pieces of food you have eaten.
+//i mean who dosent know snake game
 
 static const NoteStep SFX_SNAKE_EAT[] = { {Hz::A5, 25}, {Hz::E6, 35} };
 
