@@ -3,43 +3,30 @@
 #include "gfx.h"
 #include "input.h"
 #include "sound.h"
-
-//  boot.h  -  the start-up animation
-//
-//    0.0 s   "GAME BOY" slides down from the top
-//    0.65 s  "A D V A N C E D" types in, chime plays, a shine sweeps across
-//    2.0 s   it GLITCHESand changes into
-//            "UNADVANCED" with the UN highlighted
-//    3.6 s   it dissolves into sparkles with a rising ding
-//    4.6 s   once its finished the menu appears
-//
-//  Press any button to skip it.
-//  All the timings are in the BootT block below - change them if you want
-
-namespace BootT {                       // times is in millisconds
+//this is for the boo tnaimation
+namespace BootT {
   constexpr uint32_t SlideEnd     = 600;
   constexpr uint32_t SubStart     = 650;
-  constexpr uint32_t LetterMs     = 45;    // time between typed letters
+  constexpr uint32_t LetterMs     = 45;
   constexpr uint32_t ShineStart   = 1100;
   constexpr uint32_t ShineLen     = 400;
   constexpr uint32_t GlitchStart  = 2000;
   constexpr uint32_t GlitchEnd    = 2900;
-  constexpr uint32_t FlashEnd     = 3300;  // UN blinks until here
+  constexpr uint32_t FlashEnd     = 3300;
   constexpr uint32_t SparkleStart = 3600;
   constexpr uint32_t End          = 4600;
 }
 
-constexpr int BOOT_TITLE_Y = 18;   
-constexpr int BOOT_SUB_Y   = 40;    
-constexpr int BOOT_GAP     = 3;     
+constexpr int BOOT_TITLE_Y = 18;
+constexpr int BOOT_SUB_Y   = 40;
+constexpr int BOOT_GAP     = 3;
 
 static const char BOOT_GLITCH_CHARS[] = "#%&@?!/<>=+*0123456789";
-
 
 static void bootTitle(int y) {
   display.setTextSize(2);
   display.setTextColor(SH110X_WHITE);
-  display.setCursor(16, y);                
+  display.setCursor(16, y);
   display.print("GAME BOY");
 }
 
@@ -58,13 +45,11 @@ static void bootSubtitle(const char* s, int shown, bool hlUN) {
   display.setTextColor(SH110X_WHITE);
 }
 
-
-// Phase 1: slide in, type, shine.
 static void bootIntro(uint32_t t) {
   int y = BOOT_TITLE_Y;
   if (t < BootT::SlideEnd) {
     float p = (float)t / BootT::SlideEnd;
-    float e = 1.0f - (1.0f - p) * (1.0f - p) * (1.0f - p);        // ease-out
+    float e = 1.0f - (1.0f - p) * (1.0f - p) * (1.0f - p);
     y = (int)(-16 + (BOOT_TITLE_Y + 16) * e);
   }
   bootTitle(y);
@@ -88,9 +73,9 @@ static void bootIntro(uint32_t t) {
 }
 
 static void bootGlitch(uint32_t t) {
-  const float g = (float)(t - BootT::GlitchStart) / (BootT::GlitchEnd - BootT::GlitchStart); 
-  const float intensity = sinf(3.14159f * g);       
-  const bool  second = g > 0.5f;                    
+  const float g = (float)(t - BootT::GlitchStart) / (BootT::GlitchEnd - BootT::GlitchStart);
+  const float intensity = sinf(3.14159f * g);
+  const bool  second = g > 0.5f;
   const char* base = second ? "UNADVANCED" : "ADVANCED";
   char tmp[16];
   const int n = (int)strlen(base);
@@ -103,7 +88,7 @@ static void bootGlitch(uint32_t t) {
   tmp[n] = 0;
 
   int ty = BOOT_TITLE_Y;
-  if (random(0, 100) < (int)(40.0f * intensity)) ty += random(-2, 3);  
+  if (random(0, 100) < (int)(40.0f * intensity)) ty += random(-2, 3);
   bootTitle(ty);
   bootSubtitle(tmp, n, second && g > 0.7f);
 
@@ -121,7 +106,7 @@ static void bootGlitch(uint32_t t) {
   for (int d = 0; d < dots; d++) {
     display.drawPixel(random(0, SCREEN_W), random(0, SCREEN_H), SH110X_WHITE);
   }
- 
+
   if (random(0, 100) < (int)(8.0f * intensity)) invertRect(0, 0, SCREEN_W, SCREEN_H);
 }
 
@@ -148,7 +133,7 @@ static void bootDissolve(uint32_t t) {
     const float start = (hash8(j, 7) / 255.0f) * 0.7f;
     const float q = (p - start) / 0.25f;
     if (q < 0.0f || q >= 1.0f) continue;
-    const float k = (q < 0.5f) ? q * 2.0f : (1.0f - q) * 2.0f;     
+    const float k = (q < 0.5f) ? q * 2.0f : (1.0f - q) * 2.0f;
     const int r = (int)(k * 3.99f);
     const int x = 8 + (hash8(j, 11) * 112) / 255;
     const int y = 14 + (hash8(j, 13) * 40) / 255;
@@ -162,7 +147,7 @@ static void runBoot() {
 
   for (;;) {
     input.update();
-    if (input.anyPressed()) { sound.stop(); break; }      // any button skips
+    if (input.anyPressed()) { sound.stop(); break; }
 
     const uint32_t t = millis() - t0;
     if (t >= BootT::End) break;
