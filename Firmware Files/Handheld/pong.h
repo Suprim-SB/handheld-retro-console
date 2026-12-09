@@ -1,11 +1,7 @@
 #pragma once
 #include "gamebase.h"
 
-//  pong.h  -  PONGGG
-//    - you control the LEFT paddle with UP and DOWN
-//    - the computer controls the RIGHT paddle
-//    - every time you hit the ball back you score 1 point
-//    - if the ball gets past your paddle, the game is over
+//  the classic pong game
 
 
 class PongGame : public Game {
