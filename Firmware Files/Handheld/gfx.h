@@ -4,7 +4,7 @@
 #include <Adafruit_GFX.h>
 #include <Adafruit_SH110X.h>
 #include "config.h"
-
+//the graphics helper
 
 Adafruit_SH1106G display(SCREEN_W, SCREEN_H, &Wire, -1, I2C_HZ, I2C_HZ);
 
