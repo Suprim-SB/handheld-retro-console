@@ -8,15 +8,7 @@
 #include "shooter.h"
 #include "pong.h"
 
-//  games.h  -  the game list, high scores and the "runner"
-//
-//  The runner plays one game from start to finish:
-//    playing : top bar (HI score left, score right), hold B to leave
-//    dead   : the screen goes WHITE with GAME OVER
-//    score : your score and the best score; A = retry, B = menu
-//
-//  Game order (must match the menu in icons.h):
-//    0 SNAKE  1 BRICK BREAKER   2 BOAT RACER   3 ZOMBIE SHOOTER   4 PONG
+//the game lists and the highscores and the running the game part
 
 static SnakeGame    gSnake;
 static BreakoutGame gBreakout;
@@ -26,7 +18,6 @@ static PongGame     gPong;
 
 Game* const GAME_TABLE[GAME_COUNT] = { &gSnake, &gBreakout, &gRacer, &gShooter, &gPong };
 
-// ---------------- high scores (kept in flash, survive switching off) ----------------
 
 class HighScores {
 public:
@@ -38,7 +29,7 @@ public:
   }
   int get(int g) const { return best_[g]; }
 
-  // Returns true if this is a new record (and saves it).
+
   bool submit(int g, int s) {
     if (s <= best_[g]) return false;
     best_[g] = s;
@@ -59,19 +50,17 @@ private:
 
 HighScores highScores;
 
-// ---------------- runner ----------------
+
 
 class GameRunner {
 public:
-  // Start (or restart) game number 'idx'.
   void begin(int idx) {
     idx_ = idx;
     game_ = GAME_TABLE[idx];
     startRun();
   }
 
-  // Call once per frame (after input.update()).
-  // Returns true when the player wants to go back to the menu.
+
   bool frame() {
     const uint32_t now = millis();
     uint32_t dt = now - last_;
@@ -99,7 +88,7 @@ public:
       return false;
     }
 
-    if (phase_ == P_WHITE) {                               // white screen, GAME OVER
+    if (phase_ == P_WHITE) {                              
       display.fillRect(0, 0, SCREEN_W, SCREEN_H, SH110X_WHITE);
       display.setTextColor(SH110X_BLACK);
       printCentered("GAME OVER", 24, 2);
@@ -113,7 +102,7 @@ public:
       return false;
     }
 
-    // P_SCORE
+
     char buf[24];
     display.clearDisplay();
     display.setTextColor(SH110X_WHITE);
@@ -129,7 +118,7 @@ public:
     printCentered("A:RETRY   B:MENU", 55, 1);
     display.display();
 
-    if (now - phaseStart_ > 300) {                         // ignore button-mashing from the game
+    if (now - phaseStart_ > 300) {                     
       if (input.pressed(BTN_A)) { sound.play(SFX_SELECT, ARRAY_LEN(SFX_SELECT)); startRun(); }
       else if (input.pressed(BTN_B)) { sound.play(SFX_BACK, ARRAY_LEN(SFX_BACK)); return true; }
     }
@@ -158,7 +147,7 @@ private:
     display.setTextColor(SH110X_WHITE);
 
     int hi = highScores.get(idx_);
-    if (game_->score() > hi) hi = game_->score();           // the HI number keeps up with you
+    if (game_->score() > hi) hi = game_->score();         
     snprintf(b, sizeof b, "HI:%d", hi);
     display.setCursor(0, 0);
     display.print(b);
@@ -170,7 +159,7 @@ private:
     game_->drawHudExtra();
   }
 
-  // While B is held, show a bar filling up; when full you leave the game.
+  
   void drawExitBar() {
     const uint32_t held = input.heldFor(BTN_B);
     if (held < 250) return;
