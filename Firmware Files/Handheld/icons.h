@@ -1,12 +1,7 @@
 #pragma once
 #include "gfx.h"
 
-//  icons.h  -  game names and their icons
-
-//  The icons are made with code (rectangles and circles) instead of bitmaps
-//  To change an icon, edit its 'case' below. Each icon lives on a
-//  5 x 5 grid of cells; cell(x, y) fills one cell.
-
+//game names and icons
 static const char* const GAME_NAMES[GAME_COUNT] = {
   "SNEK", "DEMOLISH", "BOAT RACE", "EVIL RESIDENT", "PONGGG"
 };
