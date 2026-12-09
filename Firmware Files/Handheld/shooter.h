@@ -2,11 +2,7 @@
 #include "gamebase.h"
 
 
-//  shooter.h  -  ZOMBIE SHOOTER
-//  You are a man with a gun at the bottom of the screen.
-//  Zombies shamble down towards you.
-//     LEFT / RIGHT  walk       A  shoot (hold A for automatic fire)
-//  If a zombie reaches you, it is over.
+//like those space shooters but zombies
 
 
 static const NoteStep SFX_SHOT[]       = { {1500, 12}, {900, 10} };
